@@ -189,14 +189,15 @@ class TargetServer:
             self.sock.close()
         print("Target server stopped")
 
-if __name__ == "__main__":
-    import sys
+
+def main():
+    """Entry point for the target CLI"""
     port = 8888
     if len(sys.argv) > 1:
         try:
             port = int(sys.argv[1])
         except ValueError:
-            print("Usage: python target.py [port]")
+            print("Usage: crossmachine-target [port]")
             print("Default port: 8888")
             sys.exit(1)
     
@@ -206,4 +207,8 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         print("\nShutting down...")
         server.stop()
+
+
+if __name__ == "__main__":
+    main()
 

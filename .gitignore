@@ -10,3 +10,15 @@ ENV/
 *.log
 .DS_Store
 
+# Build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# PyInstaller
+*.spec
+

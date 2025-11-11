@@ -317,11 +317,13 @@ class ControllerClient:
             self.root.quit()
         print("Controller stopped")
 
-if __name__ == "__main__":
+
+def main():
+    """Entry point for the controller CLI"""
     if len(sys.argv) < 2:
-        print("Usage: python controller.py <TARGET_IP> [port]")
-        print("Example: python controller.py 192.168.1.100")
-        print("Example: python controller.py 192.168.1.100 9999")
+        print("Usage: crossmachine-controller <TARGET_IP> [port]")
+        print("Example: crossmachine-controller 192.168.1.100")
+        print("Example: crossmachine-controller 192.168.1.100 9999")
         sys.exit(1)
     
     target_ip = sys.argv[1]
@@ -333,4 +335,8 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         print("\nShutting down...")
         client.stop()
+
+
+if __name__ == "__main__":
+    main()
 

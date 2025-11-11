@@ -49,14 +49,15 @@ def test_client(target_ip, port=8888):
     except Exception as e:
         print(f"✗ Error: {e}")
 
-if __name__ == "__main__":
+def main():
+    """Entry point for the test connection CLI"""
     if len(sys.argv) < 2:
         print("Usage:")
-        print("  Server: python test_connection.py server [port]")
-        print("  Client: python test_connection.py client <IP> [port]")
+        print("  Server: crossmachine-test server [port]")
+        print("  Client: crossmachine-test client <IP> [port]")
         print("\nExample:")
-        print("  On PC:  python test_connection.py server")
-        print("  On Mac: python test_connection.py client 192.168.1.100")
+        print("  On PC:  crossmachine-test server")
+        print("  On Mac: crossmachine-test client 192.168.1.100")
         sys.exit(1)
     
     mode = sys.argv[1].lower()
@@ -74,4 +75,7 @@ if __name__ == "__main__":
         print("Error: Mode must be 'server' or 'client'")
         sys.exit(1)
 
+
+if __name__ == "__main__":
+    main()
 
